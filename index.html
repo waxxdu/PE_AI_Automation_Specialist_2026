@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carsten Wittmann - AI Automation Specialist</title>
+    <meta name="description" content="AI Automation Specialist mit Banking-Hintergrund. Baut produktive AI-Workflows in regulierten Umfeldern. N8N, Make, Claude Code, VBA.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#A64D4D;--primary-hover:#8B3E3E;--primary-light:rgba(166,77,77,0.1);--secondary:#2C3E50;--accent:#E8B86D;--bg-primary:#FAFBFC;--bg-secondary:#F1F5F9;--bg-card:#FFF;--bg-dark:#1a1f2e;--bg-hero:linear-gradient(135deg,#1a1f2e 0%,#2C3E50 100%);--text-primary:#1e293b;--text-secondary:#64748b;--text-inverse:#FFF;--font:'Inter',-apple-system,sans-serif;--max-width:1200px;--nav-height:64px;--radius:12px;--radius-lg:16px;--radius-full:9999px;--shadow-sm:0 1px 2px rgba(0,0,0,0.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,0.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1);--transition:200ms ease}
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font);font-size:1rem;line-height:1.6;color:var(--text-primary);background:var(--bg-primary);-webkit-font-smoothing:antialiased}img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}ul,ol{list-style:none}.container{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem}
+        .nav{position:fixed;top:0;left:0;right:0;height:var(--nav-height);background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,0.06);z-index:1000;transition:var(--transition)}.nav.scrolled{box-shadow:var(--shadow-md)}.nav-inner{max-width:var(--max-width);margin:0 auto;padding:0 1.5rem;height:100%;display:flex;align-items:center;justify-content:space-between}.nav-logo{font-weight:700;font-size:1.125rem;color:var(--secondary)}.nav-links{display:flex;align-items:center;gap:2rem}.nav-links a{font-size:0.875rem;font-weight:500;color:var(--text-secondary);transition:var(--transition);position:relative}.nav-links a:hover{color:var(--primary)}.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:var(--transition)}.nav-links a:hover::after{width:100%}.nav-contact{font-size:0.875rem;color:var(--text-secondary)}.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:0.5rem}.nav-toggle span{width:24px;height:2px;background:var(--secondary);transition:var(--transition)}
+        .hero{min-height:100vh;background:var(--bg-hero);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:var(--nav-height)}.hero-bg-image{position:absolute;top:0;right:0;width:55%;height:100%;background-image:url('https://waxxdu.de/wp-content/uploads/2026/01/carsten-wittmann-hero.png');background-size:cover;background-position:center top;opacity:0.5;mask-image:linear-gradient(to left,rgba(0,0,0,1) 0%,rgba(0,0,0,0) 100%);-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,1) 0%,rgba(0,0,0,0) 100%)}.hero-content{position:relative;z-index:1;max-width:650px;padding:4rem 1.5rem}.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(232,184,109,0.15);color:var(--accent);padding:0.5rem 1rem;border-radius:var(--radius-full);font-size:0.875rem;font-weight:500;margin-bottom:1.5rem}.hero-name{font-size:3.5rem;font-weight:700;color:var(--text-inverse);line-height:1.1;margin-bottom:1rem}.hero-title{font-size:1.5rem;color:var(--accent);font-weight:500;margin-bottom:1.5rem}.hero-tagline{font-size:1.125rem;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:2rem}.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.75rem 1.5rem;font-size:1rem;font-weight:600;border-radius:var(--radius);cursor:pointer;transition:var(--transition);border:2px solid transparent}.btn-primary{background:var(--primary);color:var(--text-inverse);border-color:var(--primary)}.btn-primary:hover{background:var(--primary-hover);border-color:var(--primary-hover);transform:translateY(-2px);box-shadow:var(--shadow-lg)}.btn-outline{background:transparent;color:var(--text-inverse);border-color:rgba(255,255,255,0.3)}.btn-outline:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.5)}
+        .profile{padding:5rem 0;background:var(--bg-primary)}.profile-grid{display:grid;grid-template-columns:1fr 300px;gap:3rem;align-items:start}.profile-content h2{font-size:2rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}.section-line{width:60px;height:4px;background:var(--primary);border-radius:2px;margin-bottom:1.5rem}.profile-lead{font-size:1.125rem;color:var(--text-primary);margin-bottom:1rem}.profile-lead strong{color:var(--secondary)}.profile-text{color:var(--text-secondary);margin-bottom:1.5rem}.profile-meta{display:flex;flex-wrap:wrap;gap:1.5rem;font-size:0.875rem}.profile-meta-item{display:flex;align-items:center;gap:0.5rem}.profile-meta-item strong{color:var(--text-primary)}.profile-image img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-xl)}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}.stat-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;box-shadow:var(--shadow-sm);border:1px solid rgba(0,0,0,0.04);transition:var(--transition)}.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}.stat-value{font-size:2.5rem;font-weight:700;color:var(--primary);display:block}.stat-label{font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem;display:block}
+        .match{padding:5rem 0;background:var(--bg-secondary)}.section-header{max-width:600px;margin-bottom:3rem}.section-header h2{font-size:2rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}.section-header p{color:var(--text-secondary);font-size:1.125rem}.match-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.match-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-sm);border:1px solid rgba(0,0,0,0.04);transition:var(--transition)}.match-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}.match-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}.match-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}.match-title{font-size:1.125rem;font-weight:600;color:var(--secondary);flex-grow:1}.match-badge{background:var(--primary-light);color:var(--primary);padding:0.25rem 0.75rem;border-radius:var(--radius-full);font-size:0.75rem;font-weight:600;white-space:nowrap}.match-evidence{margin-top:1rem}.match-evidence li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.875rem;color:var(--text-secondary);padding:0.5rem 0}.match-evidence li::before{content:'✓';color:var(--primary);font-weight:600;flex-shrink:0}
+        .gap-section{padding:3rem 0;background:var(--bg-primary)}.gap-card{background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-sm);border-left:4px solid var(--accent);max-width:700px;margin-bottom:1.5rem}.gap-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}.gap-icon{font-size:1.5rem}.gap-title{font-size:1.125rem;font-weight:600;color:var(--secondary)}.gap-badge{background:rgba(232,184,109,0.15);color:#b8860b;padding:0.25rem 0.75rem;border-radius:var(--radius-full);font-size:0.75rem;font-weight:500}.gap-content p{font-size:0.9375rem;color:var(--text-secondary);margin-bottom:1rem}.gap-transferable{font-size:0.875rem;color:var(--text-secondary)}.gap-transferable strong{color:var(--secondary)}
+        .timeline-section{padding:5rem 0;background:var(--bg-primary)}.timeline{position:relative;max-width:900px;margin:0 auto}.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--accent))}.timeline-entry{position:relative;padding-left:60px;padding-bottom:1.5rem}.timeline-entry:last-child{padding-bottom:0}.timeline-marker{position:absolute;left:12px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--primary);border:3px solid var(--bg-primary);box-shadow:0 0 0 2px var(--primary)}.timeline-entry[data-type="education"] .timeline-marker{background:var(--secondary);box-shadow:0 0 0 2px var(--secondary)}.timeline-entry[data-type="certification"] .timeline-marker{background:var(--accent);box-shadow:0 0 0 2px var(--accent)}.timeline-entry.current .timeline-marker{animation:pulse 2s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 2px var(--primary)}50%{box-shadow:0 0 0 6px rgba(166,77,77,0.2)}}.timeline-content{background:var(--bg-card);border-radius:var(--radius);padding:1rem 1.5rem;box-shadow:var(--shadow-sm);border:1px solid rgba(0,0,0,0.04)}.timeline-entry.current .timeline-content{border-left:3px solid var(--primary)}.timeline-period{font-size:0.875rem;font-weight:600;color:var(--primary);display:block;margin-bottom:0.25rem}.timeline-title{font-size:1rem;font-weight:600;color:var(--secondary);margin-bottom:0.25rem}.timeline-org{font-size:0.875rem;color:var(--text-secondary)}.timeline-highlights{font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem}.timeline-highlights li{padding:0.25rem 0;padding-left:1rem;position:relative}.timeline-highlights li::before{content:'•';position:absolute;left:0;color:var(--primary)}
+        .timeline-group-header{position:relative;padding-left:60px;padding-bottom:1.5rem;margin-top:2rem}.timeline-group-header:first-child{margin-top:0}.timeline-group-header h3{font-size:1.25rem;font-weight:700;color:var(--secondary);display:flex;align-items:center;gap:0.75rem}.timeline-group-header .group-icon{width:36px;height:36px;background:var(--bg-secondary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem}.timeline-group-header.cert h3{color:var(--accent)}.timeline-group-header.cert .group-icon{background:rgba(232,184,109,0.15)}.timeline-group-header.edu h3{color:var(--secondary)}.timeline-group-header.edu .group-icon{background:rgba(44,62,80,0.1)}
+        .contact{padding:5rem 0;background:var(--bg-secondary)}.contact-grid{display:grid;grid-template-columns:1fr 400px;gap:3rem;align-items:start}.contact-info h2{font-size:2rem;font-weight:700;color:var(--secondary);margin-bottom:0.5rem}.contact-list{margin-top:2rem}.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(0,0,0,0.06)}.contact-item:last-child{border-bottom:none}.contact-icon{width:44px;height:44px;background:var(--primary-light);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--primary);flex-shrink:0}.contact-label{font-size:0.875rem;color:var(--text-secondary)}.contact-value{font-weight:500;color:var(--text-primary)}.contact-cta{background:var(--bg-card);border-radius:var(--radius-lg);padding:2rem;box-shadow:var(--shadow-lg);text-align:center}.contact-cta h3{font-size:1.25rem;font-weight:600;color:var(--secondary);margin-bottom:1rem}.contact-cta p{color:var(--text-secondary);margin-bottom:1.5rem}.contact-cta .btn{width:100%}
+        .footer{padding:1.5rem 0;background:var(--bg-dark);text-align:center}.footer p{font-size:0.875rem;color:rgba(255,255,255,0.5)}
+
+        /* Case Study Pipeline */
+        .pipeline{padding:5rem 0;background:var(--bg-primary)}.pipeline-flow{display:flex;align-items:stretch;gap:0;max-width:1000px;margin:2rem auto 0;position:relative}.pipeline-step{flex:1;text-align:center;padding:1.5rem 1rem;background:var(--bg-card);border:1px solid rgba(0,0,0,0.06);position:relative;transition:var(--transition)}.pipeline-step:first-child{border-radius:var(--radius-lg) 0 0 var(--radius-lg)}.pipeline-step:last-child{border-radius:0 var(--radius-lg) var(--radius-lg) 0}.pipeline-step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);z-index:2}.pipeline-step-icon{font-size:2rem;margin-bottom:0.5rem;display:block}.pipeline-step-num{font-size:0.75rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.25rem}.pipeline-step-title{font-size:0.9rem;font-weight:600;color:var(--secondary);margin-bottom:0.5rem}.pipeline-step-tool{font-size:0.75rem;color:var(--text-secondary);background:var(--bg-secondary);padding:0.2rem 0.5rem;border-radius:var(--radius-full);display:inline-block;margin-bottom:0.5rem}.pipeline-step-desc{font-size:0.8rem;color:var(--text-secondary);line-height:1.5}.pipeline-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:3;width:24px;height:24px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.75rem}.pipeline-result{max-width:700px;margin:2rem auto 0;background:linear-gradient(135deg,rgba(166,77,77,0.05),rgba(232,184,109,0.08));border:1px solid rgba(166,77,77,0.15);border-radius:var(--radius-lg);padding:1.5rem 2rem;text-align:center}.pipeline-result-label{font-size:0.875rem;font-weight:600;color:var(--primary);margin-bottom:0.5rem}.pipeline-result-text{font-size:1rem;color:var(--text-primary)}
+
+        @media(max-width:1024px){.match-grid{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:repeat(2,1fr)}.pipeline-flow{flex-wrap:wrap}.pipeline-step{flex:1 1 45%;border-radius:var(--radius)!important;margin:0.25rem}.pipeline-arrow{display:none}}
+        @media(max-width:768px){.hero-name{font-size:2.5rem}.nav-links{display:none;position:absolute;top:var(--nav-height);left:0;right:0;background:#fff;flex-direction:column;padding:1rem;box-shadow:var(--shadow-lg)}.nav-links.active{display:flex}.nav-toggle{display:flex}.nav-contact{display:none}.hero-bg-image{width:100%;opacity:0.25;mask-image:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,0.5) 100%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,0) 0%,rgba(0,0,0,0.5) 100%)}.hero-content{text-align:center;max-width:100%}.hero-buttons{justify-content:center}.profile-grid{grid-template-columns:1fr}.profile-image{order:-1;max-width:250px;margin:0 auto 2rem}.match-grid{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.timeline::before{left:10px}.timeline-entry{padding-left:40px}.timeline-marker{left:2px;width:16px;height:16px}.timeline-group-header{padding-left:40px}.pipeline-step{flex:1 1 100%}}
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION mit Telefon rechts -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">Carsten Wittmann</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#profile">Profil</a></li>
+                <li><a href="#match">Anforderungs-Match</a></li>
+                <li><a href="#case">Case Study</a></li>
+                <li><a href="#timeline">Werdegang</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+            <div class="nav-cta"><span class="nav-contact">+49 151 2262 8639</span></div>
+            <button class="nav-toggle" id="navToggle" aria-label="Menü"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- HERO mit Hintergrundbild -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-image"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">🤖 AI Automation Specialist – Berlin (Remote)</span>
+                <h1 class="hero-name">Carsten Wittmann</h1>
+                <p class="hero-title">AI Automation Specialist</p>
+                <p class="hero-tagline">AI-Workflows bauen, nicht darüber reden.<br>32+ Jahre Banking &amp; Prozessexzellenz. Hands-on mit N8N, Make, Claude Code &amp; APIs.</p>
+                <div class="hero-buttons">
+                    <a href="#match" class="btn btn-primary">Warum ich passe</a>
+                    <a href="#contact" class="btn btn-outline">Kontakt aufnehmen</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROFIL mit Bild -->
+    <section id="profile" class="profile">
+        <div class="container">
+            <div class="profile-grid">
+                <div class="profile-content">
+                    <h2>Profil</h2>
+                    <div class="section-line"></div>
+                    <p class="profile-lead"><strong>AI-Macher mit Banking-DNA.</strong> Ich baue keine Prototypen – ich baue produktive Systeme, die in regulierten Umfeldern bestehen. Mein Hintergrund: 32+ Jahre in Banken, Wertpapierabwicklung und Prozessoptimierung. Mein Antrieb: AI dort einsetzen, wo sie echten Business-Impact hat.</p>
+                    <p class="profile-text">Als Lean Six Sigma Master Black Belt habe ich gelernt, Prozesse zu analysieren, bevor ich sie automatisiere. Als zertifizierter Datenschutzbeauftragter verstehe ich, warum „sicher und nutzbar" kein Widerspruch ist. Und als erfahrener VBA-Entwickler in Banken weiß ich, was „produktiv" in einem regulierten Umfeld bedeutet.</p>
+                    <div class="profile-meta">
+                        <div class="profile-meta-item"><strong>Verfügbarkeit:</strong> <span>Ab sofort</span></div>
+                        <div class="profile-meta-item"><strong>Standort:</strong> <span>Frankfurt am Main (100% Remote)</span></div>
+                        <div class="profile-meta-item"><strong>Sprachen:</strong> <span>Deutsch (Muttersprache), Englisch (fließend)</span></div>
+                    </div>
+                </div>
+                <div class="profile-image"><img src="https://waxxdu.de/wp-content/uploads/2026/01/carsten-wittmann-profile.png" alt="Carsten Wittmann"></div>
+            </div>
+            <!-- STATS -->
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-value" data-count="32">0</span><span class="stat-label">Jahre in Banking &amp; Finance</span></div>
+                <div class="stat-card"><span class="stat-value" data-count="200">0</span><span class="stat-label">Prozessexperten ausgebildet</span></div>
+                <div class="stat-card"><span class="stat-value" data-count="250">0</span><span class="stat-label">VBA-Lösungen reviewed</span></div>
+                <div class="stat-card"><span class="stat-value" data-count="100">0</span><span class="stat-label">Löschkonzepte erstellt</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANFORDERUNGS-MATCH (6 Cards – beantwortet die 3 Bewerbungsfragen) -->
+    <section id="match" class="match">
+        <div class="container">
+            <div class="section-header">
+                <h2>Anforderungs-Match</h2>
+                <div class="section-line"></div>
+                <p>Hands-on AI-Tooling trifft reguliertes Umfeld – exakt der Mix, den ihr sucht.</p>
+            </div>
+            <div class="match-grid">
+
+                <!-- Card 1: AI Tools hands-on (Frage 1) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">🛠️</span>
+                        <h3 class="match-title">AI-Tooling: Hands-on, nicht nur gelesen</h3>
+                        <span class="match-badge">Frage 1</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>N8N – produktive Workflows für End-to-End-Automatisierung inkl. API-Anbindungen</li>
+                        <li>Make &amp; Zapier – Workflow-Automation für Business-Prozesse</li>
+                        <li>Claude Code &amp; Replit – AI-gestützte Entwicklung und Prototyping</li>
+                        <li>Perplexity API, OpenAI API, Hedy AI – AI-APIs in produktiven Workflows</li>
+                        <li>Google Antigravity – Agentic IDE für autonome AI-gestützte Entwicklung</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Build & Deploy (Kernaufgabe) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">⚡</span>
+                        <h3 class="match-title">Build &amp; Deploy: Macht, nicht managed</h3>
+                        <span class="match-badge">Kernfit</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>VBA-Produktivlösungen in Banken gebaut – nicht nur Macros, sondern vollständige Anwendungen</li>
+                        <li>250+ Macro-Lösungen technisch reviewed und optimiert</li>
+                        <li>Software-Spezifikation, Entwicklung, Test, Rollout und User-Training aus einer Hand</li>
+                        <li>Kein klassisches PM-Profil – ich setze selbst um</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Prozessanalyse (Aufgabe 1) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">📊</span>
+                        <h3 class="match-title">Prozesse analysieren, dann automatisieren</h3>
+                        <span class="match-badge">Lean &amp; Six Sigma</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>Master Black Belt – Prozesse verstehen, bevor man sie automatisiert</li>
+                        <li>Prozessworkshops konzipiert und durchgeführt – Value Stream Mapping, DMAIC</li>
+                        <li>ITIL-Prozesse definiert und implementiert (Service Transition, Change Management)</li>
+                        <li>200+ Prozessmanager und Champions ausgebildet</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Reguliertes Umfeld (Frage 3) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">🔒</span>
+                        <h3 class="match-title">Reguliertes Umfeld: Sicher UND nutzbar</h3>
+                        <span class="match-badge">Frage 3</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>Zertifizierter Datenschutzbeauftragter – GDPR ist mein Daily Business</li>
+                        <li>Information Security: CISO-Support bei Großbank, ECB Cyber Security Audit begleitet</li>
+                        <li>200+ Anwendungen datenschutzrechtlich analysiert</li>
+                        <li>Verstehe, was „compliant deployen" in einem regulierten Fonds bedeutet</li>
+                    </ul>
+                </div>
+
+                <!-- Card 5: Schnittstelle Business ↔ IT (Frage 3) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">🔄</span>
+                        <h3 class="match-title">Schnittstelle Business ↔ IT</h3>
+                        <span class="match-badge">Frage 3</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>Übersetze zwischen Fachbereich und IT – seit 32 Jahren</li>
+                        <li>Datenbanken: MS Access, SQL – produktive Lösungen für Fachabteilungen</li>
+                        <li>Change Management: Organisationen mitnehmen, nicht nur Tools deployen</li>
+                        <li>Hochschuldozent für Quality &amp; Change Management – kann erklären und überzeugen</li>
+                    </ul>
+                </div>
+
+                <!-- Card 6: PE-Fit (Warum dieser Kandidat) -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-icon">🎯</span>
+                        <h3 class="match-title">Warum genau dieser Kandidat?</h3>
+                        <span class="match-badge">Der Deal</span>
+                    </div>
+                    <ul class="match-evidence">
+                        <li>Ihr erklärt mir PE – ich erkläre euch, was AI-seitig gerade möglich ist. Exakt der Deal, den ihr beschreibt.</li>
+                        <li>Deal Sourcing, Portfolio Monitoring, Reporting – das sind Prozesse, die ich analysieren und automatisieren kann</li>
+                        <li>Unternehmerisch denkend: eigenes Freelance Consulting seit 2013 – ich weiß, was es heißt, mit eigenem Kapital Entscheidungen zu treffen</li>
+                        <li>Freelance-to-Hire bei 50%? Genau mein Modell – ich will mich langfristig committen und gleichzeitig von Tag 1 liefern</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDY: End-to-End Call Pipeline (Frage 2) -->
+    <section id="case" class="pipeline">
+        <div class="container">
+            <div class="section-header">
+                <h2>Case Study: End-to-End Call Pipeline</h2>
+                <div class="section-line"></div>
+                <p>Zuletzt automatisierter AI-Workflow – von der Terminbuchung bis zum Executive Summary. Vollautomatisch.</p>
+            </div>
+            <div class="pipeline-flow">
+                <div class="pipeline-step">
+                    <span class="pipeline-step-icon">📅</span>
+                    <div class="pipeline-step-num">Step 1</div>
+                    <div class="pipeline-step-title">Terminbuchung</div>
+                    <span class="pipeline-step-tool">Cal.com</span>
+                    <div class="pipeline-step-desc">Termin-Trigger startet die gesamte Pipeline automatisch</div>
+                    <span class="pipeline-arrow">→</span>
+                </div>
+                <div class="pipeline-step">
+                    <span class="pipeline-step-icon">🔍</span>
+                    <div class="pipeline-step-num">Step 2</div>
+                    <div class="pipeline-step-title">Kundenrecherche</div>
+                    <span class="pipeline-step-tool">N8N + Perplexity API</span>
+                    <div class="pipeline-step-desc">AI recherchiert Unternehmen, Markt und relevante Daten</div>
+                    <span class="pipeline-arrow">→</span>
+                </div>
+                <div class="pipeline-step">
+                    <span class="pipeline-step-icon">📋</span>
+                    <div class="pipeline-step-num">Step 3</div>
+                    <div class="pipeline-step-title">Call Vorbereitung</div>
+                    <span class="pipeline-step-tool">N8N + OpenAI API</span>
+                    <div class="pipeline-step-desc">Briefing-Dokument wird automatisch generiert</div>
+                    <span class="pipeline-arrow">→</span>
+                </div>
+                <div class="pipeline-step">
+                    <span class="pipeline-step-icon">🎙️</span>
+                    <div class="pipeline-step-num">Step 4</div>
+                    <div class="pipeline-step-title">Call Transkript</div>
+                    <span class="pipeline-step-tool">Hedy AI</span>
+                    <div class="pipeline-step-desc">Gespräch wird transkribiert und strukturiert</div>
+                    <span class="pipeline-arrow">→</span>
+                </div>
+                <div class="pipeline-step">
+                    <span class="pipeline-step-icon">📊</span>
+                    <div class="pipeline-step-num">Step 5</div>
+                    <div class="pipeline-step-title">Call Summary</div>
+                    <span class="pipeline-step-tool">N8N + OpenAI API</span>
+                    <div class="pipeline-step-desc">Executive Summary mit Key Takeaways &amp; Action Items</div>
+                </div>
+            </div>
+            <div class="pipeline-result">
+                <div class="pipeline-result-label">Ergebnis</div>
+                <div class="pipeline-result-text">Stunden manueller Vor- und Nachbereitung → Minuten. Jeder Call dokumentiert, durchsuchbar, actionable. Genau so funktioniert Deal Sourcing Automation.</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TIMELINE mit Sektions-Headern -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Beruflicher Werdegang</h2>
+                <div class="section-line"></div>
+                <p>Von der Wertpapierabwicklung über Lean Six Sigma bis AI Automation.</p>
+            </div>
+            <div class="timeline">
+                <!-- BERUFSERFAHRUNG -->
+                <div class="timeline-group-header">
+                    <h3><span class="group-icon">💼</span> Berufserfahrung</h3>
+                </div>
+
+                <div class="timeline-entry current" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2024 – heute</span>
+                        <h3 class="timeline-title">Expert für AI Compliance und Data Privacy</h3>
+                        <p class="timeline-org">Koerting Institut, Bad Homburg</p>
+                        <ul class="timeline-highlights">
+                            <li>AI Compliance &amp; Datenschutz für TÜV-Zertifizierungskurse</li>
+                            <li>Trainings zu Data Governance und Compliance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry current" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2012 – heute</span>
+                        <h3 class="timeline-title">Freelancer: AI, Datenschutz &amp; Prozessberatung</h3>
+                        <p class="timeline-org">waXXdu! Carsten Wittmann, Frankfurt</p>
+                        <ul class="timeline-highlights">
+                            <li>AI-Workflow-Automatisierung mit N8N, Make, APIs</li>
+                            <li>GDPR-Beratung für US AI-Startup (EU-Markteintritt)</li>
+                            <li>40+ Löschkonzepte für Kreditbank</li>
+                            <li>Data Governance für Risk-Management-Anwendung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2020 – 2022</span>
+                        <h3 class="timeline-title">Lead Service Transition – Global Virtual Desktop Rollout</h3>
+                        <p class="timeline-org">Tier-1-Bank</p>
+                        <ul class="timeline-highlights">
+                            <li>Migrationsplan für 80.000+ Devices</li>
+                            <li>TCO-Berechnung und Financial Models</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2015 – 2017</span>
+                        <h3 class="timeline-title">CISO Support</h3>
+                        <p class="timeline-org">Deutsche Großbank</p>
+                        <ul class="timeline-highlights">
+                            <li>Erstes ECB Cyber Security Audit begleitet</li>
+                            <li>Audit Framework und Risk Policies entwickelt</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2009 – 2012</span>
+                        <h3 class="timeline-title">Head of Process Excellence / Expert BPM</h3>
+                        <p class="timeline-org">Deutsche WertpapierService Bank, Frankfurt</p>
+                        <ul class="timeline-highlights">
+                            <li>Lean Six Sigma implementiert und operativ geleitet</li>
+                            <li>3,6 Mio. EUR interner Wert aus 32 Projekten</li>
+                            <li>High-Performance-Team von Black Belts aufgebaut</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">1999 – 2007</span>
+                        <h3 class="timeline-title">Master Black Belt / Key Account Manager</h3>
+                        <p class="timeline-org">Xchanging Transaction Bank, Frankfurt</p>
+                        <ul class="timeline-highlights">
+                            <li>Business Case: 3 Mio. EUR Jahresumsatz bei 20% Einsparung</li>
+                            <li>Green Belt &amp; Black Belt Training (DE, UK, Indien)</li>
+                            <li>etb Award 2002 für Kundenbeziehungsverbesserung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="experience">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">1994 – 1999</span>
+                        <h3 class="timeline-title">Wertpapierspezialist mit Prokura</h3>
+                        <p class="timeline-org">Sal. Oppenheim jr. &amp; Cie., Köln</p>
+                        <ul class="timeline-highlights">
+                            <li>„Friend &amp; Family"-Software entwickelt – half Oppenheim bei Neuemissionen</li>
+                            <li>Outsourcing-Experte: Kostenrechnung, SLA, Prozessmodellierung</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ZERTIFIZIERUNGEN -->
+                <div class="timeline-group-header cert">
+                    <h3><span class="group-icon">🏆</span> Zertifizierungen</h3>
+                </div>
+
+                <div class="timeline-entry" data-type="certification">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2024</span>
+                        <h3 class="timeline-title">TÜV-Rheinland Certified AI Consultant</h3>
+                        <p class="timeline-org">TÜV Rheinland</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="certification">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2020</span>
+                        <h3 class="timeline-title">Professional SCRUM Master (PSM I)</h3>
+                        <p class="timeline-org">scrum.org</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="certification">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2019</span>
+                        <h3 class="timeline-title">Zertifizierter Datenschutzbeauftragter</h3>
+                        <p class="timeline-org">LUTOP Datenschutz Akademie</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="certification">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2016</span>
+                        <h3 class="timeline-title">ITIL Foundation</h3>
+                        <p class="timeline-org">AXELOS / APMG International</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="certification">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2005</span>
+                        <h3 class="timeline-title">Six Sigma Master Black Belt</h3>
+                        <p class="timeline-org">Xchanging / UMS GmbH</p>
+                    </div>
+                </div>
+
+                <!-- AUSBILDUNG -->
+                <div class="timeline-group-header edu">
+                    <h3><span class="group-icon">🎓</span> Ausbildung</h3>
+                </div>
+
+                <div class="timeline-entry" data-type="education">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">2015 – 2019</span>
+                        <h3 class="timeline-title">Dozent für Quality &amp; Change Management</h3>
+                        <p class="timeline-org">Hochschule Fresenius, Idstein/Wiesbaden</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="education">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">1991 – 1993</span>
+                        <h3 class="timeline-title">Studium Betriebswirtschaftslehre</h3>
+                        <p class="timeline-org">Universität Marburg</p>
+                    </div>
+                </div>
+
+                <div class="timeline-entry" data-type="education">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-period">1989 – 1991</span>
+                        <h3 class="timeline-title">Bankkaufmann (Ausbildung)</h3>
+                        <p class="timeline-org">WestLB Düsseldorf</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT (ohne LinkedIn!) -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Kontakt</h2>
+                    <div class="section-line"></div>
+                    <p class="profile-text">Ich freue mich auf das Gespräch – ihr erklärt mir PE, ich zeige euch, was AI kann.</p>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                            <div><div class="contact-label">E-Mail</div><div class="contact-value">cw@waxxdu.de</div></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+                            <div><div class="contact-label">Telefon</div><div class="contact-value">+49 151 2262 8639</div></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+                            <div><div class="contact-label">Standort</div><div class="contact-value">Frankfurt am Main (100% Remote)</div></div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+                            <div><div class="contact-label">Verfügbarkeit</div><div class="contact-value">Ab sofort – 50% (Freelance-to-Hire)</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-cta">
+                    <h3>Interesse geweckt?</h3>
+                    <p>Lassen Sie uns über die Position AI Automation Specialist sprechen.</p>
+                    <a href="mailto:cw@waxxdu.de?subject=AI%20Automation%20Specialist%20-%20Bewerbung%20Carsten%20Wittmann" class="btn btn-primary">E-Mail schreiben</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="container"><p>&copy; 2026 Carsten Wittmann · CV-Präsentation für AI Automation Specialist</p></div></footer>
+
+    <script>
+        const nav=document.getElementById('nav');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+        const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');toggle.addEventListener('click',()=>{links.classList.toggle('active')});links.querySelectorAll('a').forEach(l=>{l.addEventListener('click',()=>{links.classList.remove('active')})});
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t){const o=80,p=t.getBoundingClientRect().top+window.pageYOffset-o;window.scrollTo({top:p,behavior:'smooth'})}})});
+        const animateValue=(el,end)=>{const d=1500,s=performance.now(),tick=n=>{const e=n-s,p=Math.min(e/d,1),v=1-Math.pow(1-p,3);el.textContent=Math.floor(v*end);p<1?requestAnimationFrame(tick):el.textContent=end};requestAnimationFrame(tick)};
+        const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){const el=en.target,c=parseInt(el.dataset.count)||0;animateValue(el,c);obs.unobserve(el)}})},{threshold:0.5});
+        document.querySelectorAll('[data-count]').forEach(el=>obs.observe(el));
+    </script>
+</body>
+</html>
